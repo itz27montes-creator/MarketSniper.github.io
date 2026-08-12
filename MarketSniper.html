@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <link href="https://media.base44.com/images/public/6a7ba2f497c96abd21dba2ef/9fafa86d0_logo.png" rel="icon" type="image/svg+xml"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="/manifest.json" rel="manifest"/>
+  <title>Base44 APP</title>
+  
+  <!-- Estilos principales -->
+  <link crossorigin="" href="/assets/index-DCHYVa8D.css" rel="stylesheet"/>
+  <style>
+    body.dark-theme {
+      background-color: #121212;
+      color: #e0e0e0;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+    }
+    #app-container {
+      display: flex;
+      width: 100%;
+      height: 100%;
+    }
+    #main-content {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    #chat-history {
+      width: 300px;
+      background: #1e1e1e;
+      border-left: 2px solid #333;
+      padding: 10px;
+      transition: all 0.3s ease;
+    }
+    #chat-history h3 {
+      margin-top: 0;
+    }
+    #chat-history ul {
+      list-style: none;
+      padding: 0;
+    }
+    #chat-history li {
+      padding: 8px;
+      cursor: pointer;
+      border-bottom: 1px solid #333;
+    }
+    #chat-history li:hover {
+      background: #2a2a2a;
+    }
+    .menu {
+      background: #1e1e1e;
+      padding: 10px;
+      border-radius: 5px;
+      transition: background 0.3s ease;
+    }
+    .menu:hover {
+      background: #333;
+    }
+  </style>
+
+  <!-- Scripts originales -->
+  <script crossorigin="" src="/assets/index-DdRcJqSp.js" type="module"></script>
+  
+  <!-- Scripts adicionales -->
+  <script type="module">
+    // Seguimiento de páginas
+    if (window.self === window.top) {
+      let lastPath = "";
+      function getPageNameFromPath(path) {
+        const segments = path.split("/").filter(Boolean);
+        return segments[0] || null;
+      }
+      function trackPageView() {
+        const path = window.location.pathname;
+        if (path === lastPath) return;
+        lastPath = path;
+        const pageName = getPageNameFromPath(path) || "home";
+        const appId = "6a7ba2f497c96abd21dba2ef";
+        if (!appId) return;
+        fetch(`/api/app-logs/${appId}/log-user-in-app/${pageName}`, { method: "POST" }).catch(() => {});
+      }
+      const originalPushState = history.pushState.bind(history);
+      history.pushState = function (...args) {
+        originalPushState(...args);
+        trackPageView();
+      };
+      const originalReplaceState = history.replaceState.bind(history);
+      history.replaceState = function (...args) {
+        originalReplaceState(...args);
+        trackPageView();
+      };
+      window.addEventListener("popstate", trackPageView);
+      trackPageView();
+    }
+
+    // Función para abrir chats
+    function toggleChat(id) {
+      alert("Abriste el chat " + id);
+    }
+
+    // Mensajes alternativos cuando no se entiende algo
+    function handleUnknownInput() {
+      const messages = [
+        "No entendí lo que quisiste decir, ¿me lo repites?",
+        "Creo que me perdí, ¿puedes explicarlo otra vez?",
+        "No logré captar tu idea, ¿me ayudas a aclararla?"
+      ];
+      const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+      return randomMsg;
+    }
+
+    // Detección de productos falsos (ejemplo simple)
+    function detectarProductoFalso(nombre) {
+      const sospechosos = ["fake", "réplica", "pirata"];
+      return sospechosos.some(p => nombre.toLowerCase().includes(p));
+    }
+  </script>
+</head>
+<body class="dark-theme">
+  <div id="app-container">
+    <!-- Contenido principal -->
+    <div id="main-content">
+      <div class="menu">Menú principal interactivo</div>
+      <p>Contenido de la aplicación ocupando toda la pantalla.</p>
+    </div>
+
+    <!-- Historial de chats -->
+    <aside id="chat-history">
+      <h3>Historial de chats</h3>
+      <ul>
+        <li onclick="toggleChat(1)">Chat 1 - Línea breve</li>
+        <li onclick="toggleChat(2)">Chat 2 - Línea breve</li>
+        <li onclick="toggleChat(3)">Chat 3 - Línea breve</li>
+      </ul>
+    </aside>
+  </div>
+</body>
+</html>
